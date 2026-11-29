@@ -80,14 +80,37 @@ h3{font-size:1.05rem;font-weight:700;color:var(--navy);}
 .nav-cta{display:flex;align-items:center;gap:10px;}
 .hero{background:linear-gradient(150deg,#0B1829 0%,#0B2145 50%,#1A3560 100%);padding:80px 0 88px;position:relative;overflow:hidden;}
 .hero::before{content:'';position:absolute;top:-100px;right:-100px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(245,168,28,0.12) 0%,transparent 70%);pointer-events:none;}
-.hero-inner{max-width:720px;}
+.hero-inner{display:grid;grid-template-columns:1fr 440px;gap:60px;align-items:center;max-width:1100px;}
 .hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:16px;}
 .hero h1{color:#fff;margin-bottom:20px;}
-.hero-sub{font-size:1.08rem;color:rgba(255,255,255,0.78);line-height:1.7;margin-bottom:36px;max-width:580px;}
+.hero-sub{font-size:1.08rem;color:rgba(255,255,255,0.78);line-height:1.7;margin-bottom:36px;}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px;}
 .hero-trust{display:flex;flex-wrap:wrap;gap:16px;}
 .trust-pill{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.08);padding:6px 14px;border-radius:50px;}
 .trust-pill span{color:var(--amber);}
+/* Form card */
+.lead-card{background:rgba(255,255,255,0.06);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.14);border-radius:16px;padding:32px 28px;}
+.lead-card-title{font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:4px;}
+.lead-card-sub{font-size:.82rem;color:rgba(255,255,255,0.6);margin-bottom:20px;}
+.lead-form{display:flex;flex-direction:column;gap:12px;}
+.lead-form .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.lead-form input,.lead-form select{width:100%;box-sizing:border-box;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:11px 14px;font-size:.9rem;color:#fff;font-family:var(--f);outline:none;transition:border-color .15s;}
+.lead-form input::placeholder{color:rgba(255,255,255,0.45);}
+.lead-form input:focus,.lead-form select:focus{border-color:var(--amber);}
+.lead-form select{color:rgba(255,255,255,0.75);cursor:pointer;}
+.lead-form select option{background:#0B2145;color:#fff;}
+.lead-btn{width:100%;background:var(--amber);color:var(--navy);border:none;border-radius:8px;padding:14px;font-size:.95rem;font-weight:800;cursor:pointer;transition:all .18s;font-family:var(--f);}
+.lead-btn:hover{background:var(--amber-dk);transform:translateY(-1px);box-shadow:0 6px 20px rgba(245,168,28,0.4);}
+.lead-btn:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.lead-msg{font-size:.82rem;text-align:center;padding:8px;border-radius:6px;display:none;}
+.lead-msg.ok{display:block;background:rgba(16,185,129,0.15);color:#6EE7B7;}
+.lead-msg.err{display:block;background:rgba(239,68,68,0.15);color:#FCA5A5;}
+.hero-form-trust{display:flex;justify-content:center;gap:16px;margin-top:14px;}
+.hero-form-trust span{font-size:.75rem;color:rgba(255,255,255,0.5);display:flex;align-items:center;gap:4px;}
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;}
+  .lead-card{margin-top:8px;}
+}
 /* Steps */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;position:relative;}
 .steps::before{content:'';position:absolute;top:40px;left:calc(12.5% + 24px);right:calc(12.5% + 24px);height:2px;background:var(--border);z-index:0;}
@@ -201,23 +224,92 @@ footer ul li a:hover{color:var(--amber);}
 <section class="hero">
   <div class="wrap">
     <div class="hero-inner">
-      <div class="hero-eyebrow">Devis gratuit · Pyrénées-Orientales (66)</div>
-      <h1>Devis Gratuit <span class="hi">Panneaux Solaires</span><br>dans le 66 — Réponse sous 48h</h1>
-      <p class="hero-sub">Visite technique offerte à domicile, étude personnalisée, aides 2026 calculées. Nos installateurs RGE QualiPV vous remettent un devis complet sans frais et sans engagement.</p>
-      <div class="hero-actions">
-        <a href="tel:+33775769232" class="btn btn-amber btn-lg">📞 Demander mon devis gratuit</a>
-        <a href="mailto:contact.energiesolaire66@gmail.com" class="btn btn-navy btn-lg">✉ Par email</a>
+      <!-- Texte gauche -->
+      <div class="hero-text">
+        <div class="hero-eyebrow">Devis gratuit · Pyrénées-Orientales (66)</div>
+        <h1>Devis Gratuit <span class="hi">Panneaux Solaires</span><br>dans le 66 — Réponse sous 48h</h1>
+        <p class="hero-sub">Visite technique offerte à domicile, étude personnalisée, aides 2026 calculées. Nos installateurs RGE QualiPV vous remettent un devis complet sans frais et sans engagement.</p>
+        <div class="hero-trust">
+          <div class="trust-pill"><span>✓</span> 100 % gratuit &amp; sans engagement</div>
+          <div class="trust-pill"><span>⏱</span> Réponse sous 48h</div>
+          <div class="trust-pill"><span>☀</span> Visite technique offerte</div>
+          <div class="trust-pill"><span>🏅</span> RGE QualiPV</div>
+        </div>
       </div>
-      <script>if(typeof fbq!=='undefined'){fbq('track','Lead');}</script>
-      <div class="hero-trust">
-        <div class="trust-pill"><span>✓</span> 100 % gratuit &amp; sans engagement</div>
-        <div class="trust-pill"><span>⏱</span> Réponse sous 48h</div>
-        <div class="trust-pill"><span>☀</span> Visite technique offerte</div>
-        <div class="trust-pill"><span>🏅</span> Installateurs RGE QualiPV</div>
+      <!-- Formulaire droite -->
+      <div class="lead-card">
+        <div class="lead-card-title">Demandez votre devis gratuit</div>
+        <div class="lead-card-sub">Réponse garantie sous 48h — sans engagement</div>
+        <form class="lead-form" id="leadForm">
+          <input type="text" name="nom" placeholder="Votre nom *" required>
+          <input type="tel" name="telephone" placeholder="Téléphone *" required>
+          <input type="email" name="email" placeholder="Email (facultatif)">
+          <div class="row2">
+            <input type="text" name="ville" placeholder="Ville">
+            <input type="text" name="codePostal" placeholder="Code postal">
+          </div>
+          <select name="typeProjet">
+            <option value="Résidentiel">Résidentiel — maison</option>
+            <option value="Résidentiel">Résidentiel — appartement</option>
+            <option value="Professionnel">Professionnel / PME</option>
+            <option value="Agricole">Agricole</option>
+            <option value="Autoconsommation collective">Autoconsommation collective</option>
+          </select>
+          <button type="submit" class="lead-btn" id="leadBtn">☀ Recevoir mon devis gratuit</button>
+        </form>
+        <div class="lead-msg" id="leadMsg"></div>
+        <div class="hero-form-trust">
+          <span>🔒 Données sécurisées</span>
+          <span>📞 07 75 76 92 32</span>
+        </div>
       </div>
     </div>
   </div>
 </section>
+<script>
+(function(){
+  var form = document.getElementById('leadForm');
+  var btn  = document.getElementById('leadBtn');
+  var msg  = document.getElementById('leadMsg');
+  if(!form) return;
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = 'Envoi en cours…';
+    msg.className = 'lead-msg';
+    var d = new FormData(form);
+    var payload = {
+      nom:        d.get('nom'),
+      telephone:  d.get('telephone'),
+      email:      d.get('email') || '',
+      ville:      d.get('ville') || '',
+      codePostal: d.get('codePostal') || '',
+      typeProjet: d.get('typeProjet') || 'Résidentiel',
+    };
+    try {
+      var r = await fetch('https://solaire-proxy.rezofabrik.workers.dev/api/lead', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(payload),
+      });
+      var j = await r.json();
+      if(j.ok){
+        msg.textContent = '✅ Demande envoyée ! Nous vous rappelons sous 48h.';
+        msg.className = 'lead-msg ok';
+        form.reset();
+        if(typeof fbq !== 'undefined') fbq('track','Lead');
+      } else {
+        throw new Error(j.error || 'Erreur');
+      }
+    } catch(err) {
+      msg.textContent = '❌ Erreur d\'envoi. Appelez-nous au 07 75 76 92 32.';
+      msg.className = 'lead-msg err';
+    }
+    btn.disabled = false;
+    btn.textContent = '☀ Recevoir mon devis gratuit';
+  });
+})();
+</script>
 
 <!-- ETAPES -->
 <section class="sec">
